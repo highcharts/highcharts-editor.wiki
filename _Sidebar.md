@@ -16,7 +16,7 @@
   * [Custom Integrations](Custom_Integrations)
 
 **Architecture**
-  * [UI Library](UI_Library)
+  * [UI Library](UI Library)
   * [High-Level Parts](High_Level_Parts)
   * [Plugins](Plugins)
 
