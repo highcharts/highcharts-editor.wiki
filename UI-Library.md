@@ -102,3 +102,13 @@ Constructor: `highed.PushButton(parent, icon, state)`.
   * `set(state)`: Set the state (bool)
   * `button`: The button node
   * `on(event, callback)`: Listen to an event. Possible events: `Toggle`
+
+## Snackbar
+
+The snackbar function displays a snack bar at the bottom left of the screen.
+Call `highed.snackBar(title, action, actionCallback)`.
+`title` is the main text.
+`action` is the (optional) action text.
+`actionCallback` is the (optional) function to call when the user clicks the action text.
+
+## Tab Control
