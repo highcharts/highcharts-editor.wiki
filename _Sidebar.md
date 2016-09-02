@@ -14,6 +14,7 @@
 **Architecture**
   * [UI Library](UI_Library)
   * [High-Level Parts](High_Level_Parts)
+  * [Plugins](Plugins)
 
 **API Reference**
   * [Main Editor](Editor_API)
