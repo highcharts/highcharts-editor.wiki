@@ -1,0 +1,1 @@
+The Highcharts Editor is written to be usable in a stand-alone fashion.
