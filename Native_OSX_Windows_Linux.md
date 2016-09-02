@@ -1,0 +1,1 @@
+The Highcharts Editor can also be used in Electron.
