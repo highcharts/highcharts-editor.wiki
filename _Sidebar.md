@@ -5,6 +5,10 @@
   * [Native OSX/Windows/Linux](Native_OSX_Windows_Linux)
   * [As a web-app](Using_As_A_Webapp)
 
+**Advanced**
+  * [Enable Advanced Customization](Enable_Advanced_Customization)
+  * [Choosing Which Options to Include](Choosing_Options)
+
 **Integrating**
 
   * [Wordpress](Wordpress)
