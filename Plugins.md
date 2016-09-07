@@ -49,6 +49,18 @@ Data import plugins can be attached using `highed.importPlugins.install(...)`.
 
 These plugins add functionality to the Web Import system. 
 
+**Example: Register a basic CSV plugin**
+    
+    highed.importPlugins.install('CSV', {
+        description: "Standard CSV Import",
+        treatAs: 'csv',
+        fetchAs: 'text',
+        filter: function (data, options, fn) {
+            //Validate CSV here... 
+            fn(wasInvalid, data);
+        }
+    });
+
 **Example: Register a Socrata plugin**
     
     highed.importPlugins.install('Socrata', {
