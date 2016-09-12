@@ -1,10 +1,10 @@
 ## Editor Plugins (for doing stuff with chart data)
 
-The editor supports data handling plugins. Plugins are registered using the `highed.plugins.install` function. They must also be activated, either by calling `highed.plugins.use(<plugin name>, <plugin options>)`, or by supplying the name of the plugin in the editor constructor.
+The editor supports data handling plugins. Plugins are registered using the `highed.plugins.editor.install` function. They must also be activated, either by calling `highed.plugins.use(<plugin name>, <plugin options>)`, or by supplying the name of the plugin in the editor constructor.
 
 **Sample Plugin: JQuery Rest Integration**
     
-    highed.plugins.install('jquery-simple-rest', {
+    highed.plugins.editor.install('jquery-simple-rest', {
     
         //Contains information about the plugin - optional
         meta: {
@@ -45,13 +45,13 @@ The editor supports data handling plugins. Plugins are registered using the `hig
 
 ## Data Import Plugins (for importing data)
 
-Data import plugins can be attached using `highed.importPlugins.install(...)`.
+Data import plugins can be attached using `highed.plugins.import.install(...)`.
 
 These plugins add functionality to the Web Import system. 
 
 **Example: Register a basic CSV plugin**
     
-    highed.importPlugins.install('CSV', {
+    highed.plugins.import.install('CSV', {
         description: "Standard CSV Import",
         treatAs: 'csv',
         fetchAs: 'text',
