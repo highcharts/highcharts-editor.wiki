@@ -115,3 +115,10 @@ These plugins add functionality to the Web Import system.
                 fn(false, [header.join(',')].concat(csv).join('\n'));
             }
     );
+
+To enable import plugins, add its name to the `plugins` array supplied when creating either the importer or the editor:
+    
+    highed.DataImporter(.., {plugins: ['NAME']})
+    OR
+    highed.Editor(...,{importer: {plugins: ['NAME']}});
+
