@@ -122,3 +122,24 @@ To enable import plugins, add its name to the `plugins` array supplied when crea
     OR
     highed.Editor(...,{importer: {plugins: ['NAME']}});
 
+## Export plugins
+
+To add export plugins, call `highed.plugins.export.install(<name>, <definition>)`.
+
+**Example**
+    
+    highed.plugins.export.install('My Plugin', {
+        description: 'Description Test',
+        //Custom options - will produce a UI
+        options: {
+            myOption: {
+                type: 'string',
+                label: 'Custom Option'
+            }
+        },
+        //Function to call when performing an export
+        //Chart is an instance of ChartPreview containing the current chart
+        export: function (options, chart, fn) {
+           //Do stuff, then call fn(). First argument is an error message or false
+        }
+    });
