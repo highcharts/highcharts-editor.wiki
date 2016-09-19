@@ -16,99 +16,512 @@ The library includes the following generic components/widgets:
   * Tree
   * Wizard Stepper
 
+## highed.pickColor(x, y, current, fn) - function
+**Color picker**
 
-## Color Picker
+Component to pick colors from the google material design color palette.
+User input is also possible.
 
-The color picker is a global function - `highed.pickColor(x, y, currentColor, callback`. 
+### Examples
 
-When called, it will show the color picker, and call `callback` each time the color is updated. The `x` and `y` arguments are the position to display the picker at, and the `currentColor` argument is the currently selected color.
 
-## Dimmer
-
-The dimmer creates an overlay over the page. It's implemented as a global function - `highed.showDimmer(callback, autohide [optional], transparent [optional], zIndexOffset [optional])`.
-
-The `callback` argument is the function to call when the dimmer is clicked. 
-
-## Font Picker
-
-Constructor `highed.FontPicker(callback, style)`. `callback` is the function to call when the selection changes. `style` is an object of CSS attributes representing the currently selected styling options. 
-
-**Usage example**
     
-    var picker = highed.FontPicker(...);
+    highed.pickColor(10, 10, "#fff", function(color) {
+	    alert("You selected " + color + ", great choice!");
+	});
 
-## Horizontal Splitter
+### Arguments
+  * `x - number`: the x position to display the picker at
+  * `y - number`: the y position to display the picker at
+  * `current - string`: the current color
+  * `fn - function`: the function to call when the color changes
+    * `newColor (string)` - the color selected by the user
 
-The horizontal splitter implements a view consisting of two panes align horizontally.
+### Definition
+
+`src/core-ui/highed.colorpicker.js:54`:  
+`highed.pickColor = function (x, y, current, fn) {`
+
+## highed.ContextMenu(stuff) - constructor
+**A context menu component**
+
+Does a typicall right-click menu.
+Note that each instance get their own DOM node in the document body.
+
+### Examples
+
+
     
-    var splitter = highed.HSplitter(parentNode, {
-        //Set the width of the left side in percent (do not include the percentage sign)
-        leftWidth: <number>,
-        //If true, no scrollbars.
-        noOverflow: <bool>
-    });
+    var ctx = highed.ContextMenu([ {
+	    title: "Hello World",
+	    click: function(e) {
+	        alert("hello world!");
+	    }
+	} ]);
 
-## Inspector Field
+### Arguments
+  * `stuff - object`: things to add (optional)
+    * `title (string)` - the title of the entry
+    * `click (function)` - function to call when selecting the item
 
-The inspector field object will create a table row consisting of a label, a widget, and a help icon. 
+### Methods
+  * `addEntry(entry)`: Add an entry to the menu
+    * `entry`: `object`, the definition of the entry to add
+        * `title (string)` - the title of the entry
+        * `click (function)` - the function to call when clicking the item
+  * `show(x, y)`: Show the menu
+    * `x`: `number`, the x position
+    * `y`: `number`, the y position
+  * `hide()`: Hide the menu
+  * `build(def)`: Build a menu
+    * `def`: `array<object>`, an array of entries
 
-Constructor: `highed.InspectorField(type, value, properties, callback)`. The return is a table row `<tr>` node.
+### Definition
 
-`type` is the type of widget to create. One of `string number range boolean color font cssobject options array`.
-`value` is the current value to display in the widget.
-`properties` is an object containing extended properties.
-`callback` is the function to call when the value is updated by the user.
+`src/core-ui/highed.contextmenu.js:47`:  
+`highed.ContextMenu = function (stuff) {`
 
-## List
+## highed.showDimmer(fn, autohide, transparent, zIndex) - function
+**Show a dimmer backdrop**
 
-The list widgets creates a standard list view. Constructor: `highed.List(parentNode)`.
+Used to catch input when showing modals, context menues etc.
 
-**Public Functions**
-  * `on(event, callback)`: Listen to an event. Possible events: `Select`.
-  * `addItem(definition)`: Add an item to the list. Definition is an object containing a `title` string, and a `click` function which will be called when the item is selected
-  * `addItems(array)`: Add multiple items. Array of the object described above.
-  * `clear()`: Clear the list
-  * `resize()`: Force a resize of the list to fit its parent
-  * `selectFirst()`: Select the first element in the list
+### Examples
 
-## Overlay Modal
 
-The overlay modal object implements a simple pop-up modal. Constructor: `highed.OverlayModal(contents, attributes)`. `contents` is a DOM node which will be appended to the modal body. `attributes` is an object as such: 
     
-     {
-            width: 200,
-            height: 200,
-            minWidth: 690,
-            minHeight: 0,
-            showOnInit: true
-    }
+    highed.showDimmer(function() {
+	    alert("You clicked the dimmer!");
+	});
 
-**Public Functions**
-  * `on(event, callback)`: Listen to an event. Possible events: `Hide`, `Show`.
-  * `show()`: Show the overlay
-  * `hide()`: Hide the overlay
-  * `body`: the body DOM node
+### Arguments
+  * `fn - false`: Argument #1
+  * `autohide - false`: Argument #2
+  * `transparent - false`: Argument #3
+  * `zIndex - false`: Argument #4
 
-## Push Button
+### Return
 
-The push button implements a simple toggle switch with an on/off state.
+`function` - A function that can be called to hide the dimmer
 
-Constructor: `highed.PushButton(parent, icon, state)`. 
-`parent` is the node to append the button to
-`icon` is the FontAwsome icon (without the `fa-` part)
-`state` is the initial state
+### Definition
 
-**Public Functions**
-  * `set(state)`: Set the state (bool)
-  * `button`: The button node
-  * `on(event, callback)`: Listen to an event. Possible events: `Toggle`
+`src/core-ui/highed.dimmer.js:45`:  
+`highed.showDimmer = function (fn, autohide, transparent, zIndex) {`
 
-## Snackbar
+## highed.FontPicker(fn, style) - function
+**Font picker**
 
-The snackbar function displays a snack bar at the bottom left of the screen.
-Call `highed.snackBar(title, action, actionCallback)`.
-`title` is the main text.
-`action` is the (optional) action text.
-`actionCallback` is the (optional) function to call when the user clicks the action text.
+Creates a small font picking widget editing of:
+- bold
+- font family
+- font size
+- color
+Note that this must be attached to the document manually by appending
+the returned container to something.
 
-## Tab Control
+### Examples
+
+
+    
+    var picker = highed.FontPicker(function(newStyle) {
+	    highed.dom.style(document.body, newStyle);
+	});
+	
+	highed.dom.ap(document.body, picker.container);
+
+### Arguments
+  * `fn - function`: the function to call when things change
+  * `style - object`: the current style object
+    * `fontFamily (string)` - the font family
+    * `color (string)` - the font color
+    * `fontWeight (string)` - the current font weight
+    * `fontStyle (string)` - the current font style
+
+### Return
+
+`object` - an interface to the picker
+
+### Definition
+
+`src/core-ui/highed.fontpicker.js:58`:  
+`highed.FontPicker = function (fn, style) {`
+
+## highed.HSplitter(parent, attributes) - constructor
+**Horizontal splitter**
+
+Splits a view into two horizontal cells
+
+### Examples
+
+
+    
+    var splitter = highed.HSplitter(document.body);
+	
+	highed.dom.ap(splitter.left, highed.dom.cr("div", "", "Left!"));
+	
+	highed.dom.ap(splitter.right, highed.dom.cr("div", "", "Right!"));
+
+### Arguments
+  * `parent - domnode`: the parant to attach to
+  * `attributes - object`: the settings for the splitter
+    * `leftWidth (number)` - the width in percent of the left cell
+    * `noOverflow (bool)` - wether or not overflowing is allowed
+
+### Methods
+  * `resize(w, h)`: Force a resize of the splitter
+    * `w`: `number`, the width of the splitter (will use parent if null)
+    * `h`: `number`, the height of the splitter (will use parent if null)
+
+### Members
+  * `left - domnode`: The dom node for the left cell
+  * `right - domnode`: The dom node for the right cell
+
+### Definition
+
+`src/core-ui/highed.hsplitter.js:44`:  
+`highed.HSplitter = function (parent, attributes) {`
+
+## highed.InspectorField(type, value, properties, fn, nohint) - function
+**An editable field**
+
+Creates a table row with thre columns:
+- label
+- widget
+- help icon
+
+### Examples
+
+
+    
+    highed.dom.ap(document.body, highed.dom.ap(highed.dom.cr("table"), highed.InspectorField("color", "#FFF", {
+	    title: "Set the color!"
+	}, function(newValue) {
+	    highed.dom.style(document.body, {
+	        backgroundColor: newValue
+	    });
+	})));
+
+### Arguments
+  * `type - enum`: the type of widget to use
+    * `string (false)` - 
+    * `number (false)` - 
+    * `range (false)` - 
+    * `boolean (false)` - 
+    * `color (false)` - 
+    * `font (false)` - 
+    * `options (false)` - 
+    * `object (false)` - 
+  * `value - anything`: the current value of the field
+  * `properties - object`: the properties for the widget
+  * `fn - function`: the function to call when the field is changed
+    * `{anything} (anything)` - the changed value
+  * `nohint - false`: Argument #5
+
+### Return
+
+`domnode` - a DOM node containing the field + label wrapped in a tr
+
+### Definition
+
+`src/core-ui/highed.inspector.field.js:64`:  
+`highed.InspectorField = function (type, value, properties, fn, nohint) {`
+
+## highed.List(parent) - constructor
+**A list component**
+
+Creates a list with selectable items
+
+### Examples
+
+
+    
+    var list = highed.List(document.body).addItem({
+	    title: "My Item",
+	    click: function() {
+	        alert("You clicked the item!");
+	    }
+	});
+
+### Arguments
+  * `parent - domnode`: the node to attach the list to
+
+### Methods
+  * `addItem(item)`: Add an item to the list
+    * `item`: `object`, the item meta for the item to add
+        * `title (string)` - the title as displayed in the list
+        * `id (anything)` - the id of the item: used for &#x60;highed.List.on(&#x27;Select&#x27;)&#x60;
+        * `click (function)` - function to call when clicking the item
+  * `addItems(items)`: Add a set of items to the list
+    * `items`: `array<object>`, an array of items to add
+  * `clear()`: Clear all the items in the list
+  * `resize()`: Force resize of the list
+  * `show()`: Show the list
+  * `hide()`: Hide the list
+  * `selectFirst()`: Select the first item
+  * `select(which)`: Select an item
+    * `which`: `string`, the id of the item to select
+  * `reselect()`: Reselect the current item
+  * `countItems()`: Count the number of items currently in the list
+  * `selected()`: Get the selected item
+
+### Definition
+
+`src/core-ui/highed.list.js:44`:  
+`highed.List = function (parent) {`
+
+## highed.OverlayModal(contents, attributes) - constructor
+**Turn a DOM node into an overlay "popup"**
+### Examples
+
+
+    
+    highed.OverlayModal(highed.dom.cr("h1", "", "Hello World!"));
+
+### Arguments
+  * `contents - false`: Argument #1
+  * `attributes - false`: Argument #2
+
+### Methods
+  * `show()`: Show the modal
+  * `hide(supress)`: Hide the modal
+    * `supress`: `false`, Argument #1
+
+### Emitted Events
+  * `Show`: when the overlay is shown
+  * `Hide`: when the overlay is hidden
+
+### Members
+  * `body - data`: The container DOM node
+
+### Return
+
+`object` - A new instance of OverlayModal
+
+### Definition
+
+`src/core-ui/highed.overlaymodal.js:45`:  
+`highed.OverlayModal = function (contents, attributes) {`
+
+## highed.PushButton(parent, icon, state) - constructor
+**A simple toggle button component**
+### Examples
+
+
+    
+    highed.PushButton(document.body, "gear", false).on("Toggle", function(state) {
+	    alert("Push button is now " + state);
+	});
+
+### Arguments
+  * `parent - domnode`: the parent to attach the button to
+  * `icon - string`: the button icon
+  * `state - boolean`: the innitial state of the button
+
+### Methods
+  * `set(flag)`: Set the current state
+    * `flag`: `boolean`, the new state
+
+### Emitted Events
+  * `Toggle`: when the state changes
+
+### Members
+  * `button - domnode`: The button
+
+### Definition
+
+`src/core-ui/highed.pushbutton.js:45`:  
+`highed.PushButton = function (parent, icon, state) {`
+
+## highed.snackBar(stitle, saction, fn) - function
+**Show a snackbar**
+
+A snack bar is those info rectangles showing up on the bottom left.
+
+### Examples
+
+
+    
+    highed.snackBar("Hello world!");
+
+### Arguments
+  * `stitle - string`: the snackbar title
+  * `saction - string`: the snackbar action text
+  * `fn - function`: the function to call when clicking the action
+
+### Definition
+
+`src/core-ui/highed.snackbar.js:74`:  
+`highed.snackBar = function (stitle, saction, fn) {`
+
+## highed.TabControl(parent, noOverflow) - constructor
+**Standard tabcontrol compopnent**
+### Examples
+
+
+    
+    var tabs = highed.TabControl(document.body), tab1 = tabs.createTab({
+	    title: "Tab 1"
+	}), tab2 = tabs.createTab({
+	    title: "Tab 2"
+	});
+
+### Arguments
+  * `parent - domnode`: the node to attach to
+  * `noOverflow - boolean`: set to true to disable scrollbars
+
+### Methods
+  * `resize(w, h)`: Force a resize of the tab control
+    * `w`: `number`, the width, uses parent width if null
+    * `h`: `number`, the height, uses parent width if null
+  * `selectFirst()`: Select the first tab
+  * `barSize()`: Get the size of the title bar
+
+### Emitted Events
+  * `Focus`: when a new tab gets focus.
+
+### Definition
+
+`src/core-ui/highed.tabcontrol.js:42`:  
+`highed.TabControl = function (parent, noOverflow) {`
+
+## highed.Toolbar(parent, attributes) - constructor
+**A standard toolbar.**
+### Examples
+
+
+    
+    var toolbar = highed.Toolbar("my-node", {
+	    additionalCSS: [ "cool-toolbar" ]
+	});
+
+### Arguments
+  * `parent - domnode`: the node to attach the toolbar to
+  * `attributes - false`: Argument #2
+
+### Methods
+  * `addIcon(icon)`: Add an icon to the toolbar
+    * `icon`: `object`, an object containing the icon settings.
+        * `css (array)` - the additional css class(s) to use
+        * `click (function)` - the function to call when the icon is clicked
+
+### Members
+  * `container - domnode`: The toolbar container
+  * `left - domnode`: The left part of the toolbar
+  * `center - domnode`: The center part of the toolbar
+  * `right - domnode`: The right part of the toolbar
+
+### Definition
+
+`src/core-ui/highed.toolbar.js:38`:  
+`highed.Toolbar = function (parent, attributes) {`
+
+## highed.Tooltip(x, y, tip, blowup) - function
+**Show a tooltip**
+### Arguments
+  * `x - number`: the x position of the tooltip
+  * `y - number`: the y position of the tooltip
+  * `tip - string`: the title
+  * `blowup - boolean`: blow the tooltip up
+
+### Definition
+
+`src/core-ui/highed.tooltip.js:49`:  
+`highed.Tooltip = function (x, y, tip, blowup) {`
+
+## highed.Tree(parent) - constructor
+**Tree component**
+### Examples
+
+
+    
+    var tree = highed.Tree(document.body).build({});
+
+### Arguments
+  * `parent - domnode`: the node to attach the tree to
+
+### Methods
+  * `build(tree, pnode, instancedData, dataIndex)`: Build the tree
+    * `tree`: `object`, the tree to display
+        * `children (object)` - the children of the node
+        * `entries (array)` - array of orphan children
+    * `pnode`: `false`, Argument #2
+    * `instancedData`: `false`, Argument #3
+    * `dataIndex`: `false`, Argument #4
+  * `reselect()`: Reselect the currently selected node
+
+### Emitted Events
+  * `Select`: when a node is selected
+
+### Definition
+
+`src/core-ui/highed.tree.js:40`:  
+`highed.Tree = function (parent) {`
+
+## highed.VSplitter(parent, attributes) - constructor
+**Vertical splitter**
+
+Splits a view into two vertical cells
+
+### Examples
+
+
+    
+    var splitter = highed.VSplitter(document.body);
+	
+	highed.dom.ap(splitter.top, highed.dom.cr("div", "", "Top!"));
+	
+	highed.dom.ap(splitter.bottom, highed.dom.cr("div", "", "Bottom!"));
+
+### Arguments
+  * `parent - domnode`: the parant to attach to
+  * `attributes - object`: the settings for the splitter
+    * `topHeight (number)` - the height in percent of the left cell. Alternatively, use &#x27;123px&#x27; to set a capped size.
+    * `noOverflow (bool)` - wether or not overflowing is allowed
+
+### Methods
+  * `resize(w, h)`: Force a resize of the splitter
+    * `w`: `number`, the width of the splitter (will use parent if null)
+    * `h`: `number`, the height of the splitter (will use parent if null)
+
+### Members
+  * `top - domnode`: The dom node for the top cell
+  * `bottom - domnode`: The dom node for the bottom cell
+
+### Definition
+
+`src/core-ui/highed.vsplitter.js:42`:  
+`highed.VSplitter = function (parent, attributes) {`
+
+## highed.WizardStepper(bodyParent, indicatorParent, attributes) - constructor
+**A wizard-type stepper**
+### Arguments
+  * `bodyParent - domnode`: the node to attach the body to
+  * `indicatorParent - false`: Argument #2
+  * `attributes - object`: the settings for the stepper
+    * `indicatorPos (enum)` - the indicator alignment
+        * `top (false)` - 
+        * `bottom (false)` - 
+
+### Methods
+  * `addStep(step)`: Add a new step
+    * `step`: `object`, an object describing the step
+        * `title (string)` - the step title
+  * `next()`: Go to the next step
+  * `previous()`: Go to the previous step
+  * `resize(w, h)`: Force a resize of the splitter
+    * `w`: `number`, the width of the stepper (will use parent if null)
+    * `h`: `number`, the height of the stepper (will use parent if null)
+
+### Emitted Events
+  * `Step`: when going back/forth
+  * `AddStep`: when a new step is added
+
+### Members
+  * `body - domnode`: The main body
+
+### Definition
+
+`src/core-ui/highed.wizstepper.js:40`:  
+`highed.WizardStepper = function(bodyParent, indicatorParent, attributes) {`
+
