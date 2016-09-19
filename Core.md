@@ -1,3 +1,29 @@
+##  - data
+****
+
+Copyright (c) 2016, Highsoft
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+### Definition
+
+`src/core/highed.fileupload.js:27`:  
+`* @ignore`
+
 ## highed.include(what, fn) - function
 **Include something**
 ### Arguments
@@ -82,7 +108,7 @@ Borrowed from http://stackoverflow.com/questions/105034/create-guid-uuid-in-java
 Transforms e.g. `imACamelBackString` to `Im a camelback string`.
 
 ### Arguments
-  * `str - false`: Argument #1
+  * `str - string`: the input string
 
 ### Return
 
@@ -130,7 +156,7 @@ Transforms e.g. `imACamelBackString` to `Im a camelback string`.
 
 ### Return
 
-`string` - 
+`string` - new hex color
 
 ### Definition
 
@@ -144,7 +170,7 @@ Transforms e.g. `imACamelBackString` to `Im a camelback string`.
 
 ### Return
 
-`string` - 
+`string` - the new hex color
 
 ### Definition
 
@@ -158,7 +184,7 @@ Transforms e.g. `imACamelBackString` to `Im a camelback string`.
 
 ### Return
 
-`bool` - 
+`bool` - the resulting bool
 
 ### Definition
 
@@ -363,32 +389,6 @@ Constructs an instance of an event dispatcher when called.
 `src/core/highed.events.js:34`:  
 `highed.events = function () {`
 
-## highed.ready( - function
-****
-
-Copyright (c) 2016, Highsoft
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-"Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-### Definition
-
-`src/core/highed.fileupload.js:26`:  
-`highed.ready(function () {`
-
 ## highed.readLocalFile(props) - function
 **Upload and parse a local file**
 
@@ -409,7 +409,7 @@ Borrowed from almostvanilla which is licensed under MIT.
 
 ### Definition
 
-`src/core/highed.fileupload.js:55`:  
+`src/core/highed.fileupload.js:58`:  
 `highed.readLocalFile = function (props) {`
 
 ## highed.dom.ap(target) - function
