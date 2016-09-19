@@ -122,6 +122,64 @@ and where the expanded state covers most of the screen (90%)
 `src/ui/highed.wizbar.js:34`:  
 `highed.WizardBar = function (parent, bodyParent, attributes) {`
 
+## highed.Editor(parent, attributes) - constructor
+**The main chart editor object**
+### Arguments
+  * `parent - false`: Argument #1
+  * `attributes - false`: Argument #2
+
+### Methods
+  * `resize()`: 
+
+### Emitted Events
+  * `ChartChange`: when the chart changes
+    * `{object} (object)` - new chart data
+  * `ChartChangedLately`: when the chart changes, on a throttle so events are not emitted more frequently than every 100ms
+    * `{object} (object)` - new chart data
+
+### Return
+
+`highed.Editor` - A new instance of an editor
+
+### Definition
+
+`src/editors/highed.editor.js:139`:  
+`highed.Editor = function (parent, attributes) {`
+
+## highed.ModalEditor(summoner, attributes, fn) - constructor
+**A modal editor**
+### Arguments
+  * `summoner - domnode`: the node which spawns the editor
+  * `attributes - object`: properties sent to the editor
+  * `fn - function`: function to call when done editing, argument is embeddable HTML
+
+### Methods
+  * `attachToSummoner(nn)`: Attach to a new summoner
+    * `nn`: `domnode`, the new node to attach to
+
+### Definition
+
+`src/editors/highed.modaleditor.js:32`:  
+`highed.ModalEditor = function (summoner, attributes, fn) {`
+
+## highed.SimpleEditor(parent, attributes) - constructor
+**Simple one-pane editor**
+### Arguments
+  * `parent - domnode`: the node to attach to
+  * `attributes - object`: the options for the editor
+    * `importer (object)` - options passed to the importer widget
+        * `options (string|array&lt;string&gt;)` - the options to include
+        * `plugins (string|array&lt;sting&gt;)` - the plugins to enable
+        * `availableSettings (array&lt;string&gt;)` - the settings to include
+
+### Methods
+  * `resize()`: Force a resize of the editor
+
+### Definition
+
+`src/editors/highed.simple.editor.js:36`:  
+`highed.SimpleEditor = function (parent, attributes) {`
+
 ## highed.plugins.import.install(name, defintion) - function
 **Install a data import plugin**
 ### Arguments
@@ -156,4 +214,29 @@ and where the expanded state covers most of the screen (90%)
 
 `src/ui/highed.exporter.js:34`:  
 `install: function (name, definition) {`
+
+## highed.plugins.editor.install(name, definition) - function
+**Install an editor plugin**
+
+Note that plugins must be enabled when creating the editor
+for it to be active.
+
+### Arguments
+  * `name - string`: the name of the plugin
+  * `definition - object`: the plugin definition
+    * `meta (object)` - 
+        * `version (string)` - 
+        * `author (string)` - 
+        * `homepage (string)` - 
+        * `dependencies (array&lt;string&gt;)` - URLs of script dependencies
+        * `options (object)` - 
+            * `&lt;option_name&gt; (object)` - 
+                * `type (string)` - the type of the option
+                * `label (string)` - the label
+                * `default (anything)` - the default value
+
+### Definition
+
+`src/editors/highed.editor.js:60`:  
+`function install(name, definition) {`
 
