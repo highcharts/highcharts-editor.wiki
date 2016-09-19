@@ -15,19 +15,11 @@
   * [TinyMCE](TinyMCE)
   * [Custom Integrations](Custom-Integrations)
 
-**Architecture**
+**API Reference**
   * [UI Library](UI Library)
   * [High-Level Parts](High-Level-Parts)
   * [Plugins](Plugins)
-
-**API Reference**
-  * [Main Editor](Editor-API)
-  * [Overlay Editor](Overlay-Editor-API)
-  * [Template Picker](Template-Picker-API)
-  * [Chart Preview](Chart-Preview-API)
-  * [Importer](Importer-API)
-  * [Exporter](Exporter-API)
-  * [Chart Customizer](Chart-Customizer-API)
+  * [Core][Core]
 
 **Help**
 
