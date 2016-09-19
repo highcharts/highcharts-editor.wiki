@@ -1,17 +1,3 @@
-##  - data
-**The main highcharts editor namespace**
-### Definition
-
-`src/core/highcharts-editor.js:30`:  
-`var highed = {`
-
-##  - data
-**Namespace for DOM helper functions**
-### Definition
-
-`src/core/highed.dom.js:27`:  
-`highed.dom = {`
-
 ## highed.include(what, fn) - function
 **Include something**
 ### Arguments
@@ -20,7 +6,7 @@
 
 ### Definition
 
-`src/core/highcharts-editor.js:39`:  
+`src/core/highcharts-editor.js:41`:  
 `include: function (what, fn) {`
 
 ## highed.clearObj(obj) - function
@@ -34,7 +20,7 @@ Useful when needing to clear an object without invalidating references to it
 
 ### Definition
 
-`src/core/highcharts-editor.js:77`:  
+`src/core/highcharts-editor.js:79`:  
 `clearObj: function (obj) {`
 
 ## highed.ajax(p) - function
@@ -59,7 +45,7 @@ Useful when needing to clear an object without invalidating references to it
 
 ### Definition
 
-`src/core/highcharts-editor.js:97`:  
+`src/core/highcharts-editor.js:99`:  
 `ajax: function (p) {`
 
 ## highed.uuid - function
@@ -73,7 +59,7 @@ Borrowed from http://stackoverflow.com/questions/105034/create-guid-uuid-in-java
 
 ### Definition
 
-`src/core/highcharts-editor.js:176`:  
+`src/core/highcharts-editor.js:178`:  
 `uuid: function () {`
 
 ## highed.arrToObj(arr) - function
@@ -87,7 +73,7 @@ Borrowed from http://stackoverflow.com/questions/105034/create-guid-uuid-in-java
 
 ### Definition
 
-`src/core/highcharts-editor.js:195`:  
+`src/core/highcharts-editor.js:197`:  
 `arrToObj: function (arr) {`
 
 ## highed.uncamelize(str) - function
@@ -104,7 +90,7 @@ Transforms e.g. `imACamelBackString` to `Im a camelback string`.
 
 ### Definition
 
-`src/core/highcharts-editor.js:214`:  
+`src/core/highcharts-editor.js:216`:  
 `uncamelize: function (str) {`
 
 ## highed.clamp(min, max, value) - function
@@ -120,7 +106,7 @@ Transforms e.g. `imACamelBackString` to `Im a camelback string`.
 
 ### Definition
 
-`src/core/highcharts-editor.js:240`:  
+`src/core/highcharts-editor.js:242`:  
 `clamp: function (min, max, value) {`
 
 ## highed.hexToRgb(hex) - function
@@ -134,7 +120,7 @@ Transforms e.g. `imACamelBackString` to `Im a camelback string`.
 
 ### Definition
 
-`src/core/highcharts-editor.js:255`:  
+`src/core/highcharts-editor.js:257`:  
 `hexToRgb: function (hex) {`
 
 ## highed.invertHexColor(hex) - function
@@ -148,7 +134,7 @@ Transforms e.g. `imACamelBackString` to `Im a camelback string`.
 
 ### Definition
 
-`src/core/highcharts-editor.js:270`:  
+`src/core/highcharts-editor.js:272`:  
 `invertHexColor: function (hex) {`
 
 ## highed.getContrastedColor(hex) - function
@@ -162,7 +148,7 @@ Transforms e.g. `imACamelBackString` to `Im a camelback string`.
 
 ### Definition
 
-`src/core/highcharts-editor.js:290`:  
+`src/core/highcharts-editor.js:292`:  
 `getContrastedColor: function (hex) {`
 
 ## highed.toBool(what) - function
@@ -176,7 +162,7 @@ Transforms e.g. `imACamelBackString` to `Im a camelback string`.
 
 ### Definition
 
-`src/core/highcharts-editor.js:305`:  
+`src/core/highcharts-editor.js:307`:  
 `toBool: function (what) {`
 
 ## highed.setAttr(obj, path, value, index) - function
@@ -189,7 +175,7 @@ Transforms e.g. `imACamelBackString` to `Im a camelback string`.
 
 ### Definition
 
-`src/core/highcharts-editor.js:314`:  
+`src/core/highcharts-editor.js:316`:  
 `setAttr: function (obj, path, value, index) {`
 
 ## highed.getAttr(obj, path, index) - function
@@ -205,7 +191,7 @@ Transforms e.g. `imACamelBackString` to `Im a camelback string`.
 
 ### Definition
 
-`src/core/highcharts-editor.js:355`:  
+`src/core/highcharts-editor.js:357`:  
 `getAttr: function (obj, path, index) {`
 
 ## highed.merge(a, b) - function
@@ -223,7 +209,7 @@ Note: this modifies object `a`!
 
 ### Definition
 
-`src/core/highcharts-editor.js:396`:  
+`src/core/highcharts-editor.js:398`:  
 `merge: function (a, b) {`
 
 ## highed.isNull(what) - function
@@ -237,7 +223,7 @@ Note: this modifies object `a`!
 
 ### Definition
 
-`src/core/highcharts-editor.js:426`:  
+`src/core/highcharts-editor.js:428`:  
 `isNull: function (what) {`
 
 ## highed.isStr(what) - function
@@ -251,7 +237,7 @@ Note: this modifies object `a`!
 
 ### Definition
 
-`src/core/highcharts-editor.js:434`:  
+`src/core/highcharts-editor.js:436`:  
 `isStr: function (what) {`
 
 ## highed.isNum(what) - function
@@ -265,7 +251,7 @@ Note: this modifies object `a`!
 
 ### Definition
 
-`src/core/highcharts-editor.js:442`:  
+`src/core/highcharts-editor.js:444`:  
 `isNum: function(what) {`
 
 ## highed.isFn(what) - function
@@ -279,7 +265,7 @@ Note: this modifies object `a`!
 
 ### Definition
 
-`src/core/highcharts-editor.js:450`:  
+`src/core/highcharts-editor.js:452`:  
 `isFn: function (what) {`
 
 ## highed.isArr(what) - function
@@ -293,7 +279,7 @@ Note: this modifies object `a`!
 
 ### Definition
 
-`src/core/highcharts-editor.js:458`:  
+`src/core/highcharts-editor.js:460`:  
 `isArr: function (what) {`
 
 ## highed.isBool(what) - function
@@ -307,7 +293,7 @@ Note: this modifies object `a`!
 
 ### Definition
 
-`src/core/highcharts-editor.js:466`:  
+`src/core/highcharts-editor.js:468`:  
 `isBool: function (what) {`
 
 ## highed.isBasic(what) - function
@@ -324,7 +310,7 @@ A basic type is either a bool, string, or a number
 
 ### Definition
 
-`src/core/highcharts-editor.js:475`:  
+`src/core/highcharts-editor.js:477`:  
 `isBasic: function (what) {`
 
 ## highed.ready(fn) - function
@@ -334,7 +320,7 @@ A basic type is either a bool, string, or a number
 
 ### Definition
 
-`src/core/highcharts-editor.js:522`:  
+`src/core/highcharts-editor.js:524`:  
 `highed.ready = function (fn) {`
 
 ## highed.log(level) - function
@@ -344,7 +330,7 @@ A basic type is either a bool, string, or a number
 
 ### Definition
 
-`src/core/highcharts-editor.js:535`:  
+`src/core/highcharts-editor.js:537`:  
 `highed.log = function (level) {`
 
 ## highed.events - constructor
@@ -440,7 +426,7 @@ Arguments supplied after the @param {} target represents the children to append.
 
 ### Definition
 
-`src/core/highed.dom.js:33`:  
+`src/core/highed.dom.js:35`:  
 `ap: function (target) {`
 
 ## highed.dom.options(select, options, selected) - function
@@ -452,7 +438,7 @@ Arguments supplied after the @param {} target represents the children to append.
 
 ### Definition
 
-`src/core/highed.dom.js:62`:  
+`src/core/highed.dom.js:64`:  
 `options: function (select, options, selected) {`
 
 ## highed.dom.showOnHover(parent, child) - function
@@ -463,7 +449,7 @@ Arguments supplied after the @param {} target represents the children to append.
 
 ### Definition
 
-`src/core/highed.dom.js:94`:  
+`src/core/highed.dom.js:96`:  
 `showOnHover: function (parent, child) {`
 
 ## highed.dom.cr(type, cssClass, innerHTML, id) - function
@@ -480,7 +466,7 @@ Arguments supplied after the @param {} target represents the children to append.
 
 ### Definition
 
-`src/core/highed.dom.js:130`:  
+`src/core/highed.dom.js:132`:  
 `cr: function (type, cssClass, innerHTML, id) {`
 
 ## highed.dom.style(nodes, style) - function
@@ -495,7 +481,7 @@ Arguments supplied after the @param {} target represents the children to append.
 
 ### Definition
 
-`src/core/highed.dom.js:161`:  
+`src/core/highed.dom.js:163`:  
 `style: function (nodes, style) {`
 
 ## highed.dom.on(target, event, callback, context) - function
@@ -512,7 +498,7 @@ Arguments supplied after the @param {} target represents the children to append.
 
 ### Definition
 
-`src/core/highed.dom.js:187`:  
+`src/core/highed.dom.js:189`:  
 `on: function (target, event, callback, context) {`
 
 ## highed.dom.val(node, value) - function
@@ -527,7 +513,7 @@ Arguments supplied after the @param {} target represents the children to append.
 
 ### Definition
 
-`src/core/highed.dom.js:239`:  
+`src/core/highed.dom.js:241`:  
 `val: function (node, value) {`
 
 ## highed.dom.size(node) - function
@@ -541,7 +527,7 @@ Arguments supplied after the @param {} target represents the children to append.
 
 ### Definition
 
-`src/core/highed.dom.js:277`:  
+`src/core/highed.dom.js:279`:  
 `size: function (node) {`
 
 ## highed.dom.pos(node) - function
@@ -555,7 +541,7 @@ Arguments supplied after the @param {} target represents the children to append.
 
 ### Definition
 
-`src/core/highed.dom.js:288`:  
+`src/core/highed.dom.js:290`:  
 `pos: function (node) {`
 
 ## highed.dom.get(node) - function
@@ -569,6 +555,6 @@ Arguments supplied after the @param {} target represents the children to append.
 
 ### Definition
 
-`src/core/highed.dom.js:299`:  
+`src/core/highed.dom.js:301`:  
 `get: function (node) {`
 
