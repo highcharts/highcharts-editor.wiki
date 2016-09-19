@@ -126,7 +126,20 @@ and where the expanded state covers most of the screen (90%)
 **Install a data import plugin**
 ### Arguments
   * `name - string`: the name of the plugin
-  * `defintion - false`: Argument #2
+  * `defintion - object`: the plugin definition
+    * `description (string)` - the plugin description
+    * `treatAs (string)` - what to treat the import as: &#x60;json|csv&#x60;
+    * `fetchAs (string)` - what the expect request return is
+    * `defaultURL (string)` - the default URL
+    * `depdendencies (array&lt;string&gt;)` - set of additional javascript/css to include
+    * `options (object)` - additional user-supplied options
+        * `label (string)` - the title of the option
+        * `type (string)` - the type of the option
+        * `default (string)` - the default value
+        * `filter (function)` - function to call when executing the plugin
+            * `url (anything)` - request url
+            * `options (object)` - contains user-defined options
+            * `callback (function)` - function to call when the import is done
 
 ### Definition
 
