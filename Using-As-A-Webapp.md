@@ -4,5 +4,5 @@ Build the editor by running `gulp` in the project root. This will create a `high
 This archive contains an HTML script which can be ran directly in your browser by double clicking it.
 
 
-If you don't want to build the editor yourself, grab the latest [highcharts-editor.standalone.<version>.zip](https://github.com/highcharts/highcharts-editor/releases) arvhice from releases.
+If you don't want to build the editor yourself, grab the latest [highcharts-editor.standalone.<version>.zip](https://github.com/highcharts/highcharts-editor/releases) archive from releases.
 
