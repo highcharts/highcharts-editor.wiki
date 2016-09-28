@@ -9,8 +9,6 @@ Once you've included `highcharts-editor.tinymce.min.js` and the editor CSS in yo
         ]
     });
 
-**Do not include `highcharts-editor.min.js` when including the tinymce plugin! The editor is baked into the same script for your convinience!**
-
 Notice that there are two plugins - highcarts and highchartssvg. The former will embed an interactive chart, whereas the later will embed a static SVG chart.
 
 If you use the interactive version, please keep in mind that the plugin will alter the editor's `allowed_fields` to allow the script tag in order to display the graph. 
