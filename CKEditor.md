@@ -7,6 +7,3 @@ Once you've included `highcharts-editor.ckeditor.min.js` and the editor CSS in y
         extraPlugins: 'highcharts'
     });
 
-**Do not include `highcharts-editor.min.js` when including the plugin! The editor is baked into the same script for your convinience!**
-
-Notice that there are two plugins - highcarts and highchartssvg. The former will embed an interactive chart, whereas the later will embed a static SVG chart.
