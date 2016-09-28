@@ -13,6 +13,7 @@
 
   * [Wordpress](Wordpress)
   * [TinyMCE](TinyMCE)
+  * [CKEditor](CKEditor)
   * [Custom Integrations](Custom-Integrations)
 
 **API Reference**
