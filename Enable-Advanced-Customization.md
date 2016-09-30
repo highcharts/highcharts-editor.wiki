@@ -6,4 +6,6 @@ To enable the advanced editor:
     
     node tools/bake.advanced.js
 
-This will create the required meta in the source tree. Run `gulp with-advanced` afterwards to bake sources with the advanced editor enabled.
+This will create the required meta in the source tree. Run `gulp with-advanced` afterwards to bake a minified version of the advanced editor.
+
+Note that you need to include **both** `highcharts-editor.min.js` AND `highcharts-editor.advanced.min.js` in your project!
