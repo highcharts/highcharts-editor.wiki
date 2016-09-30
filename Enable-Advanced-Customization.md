@@ -2,7 +2,7 @@ The advanced editor allows for editing every property in the Highcharts API. Whe
 
 By default, only the simple property editor is included in baked sources. This is because the required meta data to enable the advanced editor is large enough to be inconvenient in most cases (adds around 700kb to the minified sources).
 
-To enable the advanced editor:
+To build the required meta data from the current API:
     
     node tools/bake.advanced.js
 
