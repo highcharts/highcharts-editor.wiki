@@ -10,6 +10,7 @@
   * [Choosing Which Options to Include](Choosing-Options)
   * [Adding Custom Templates](Custom-Templates)
   * [Plugins](Plugins)
+  * [Disabling Editor Features](Disable-Features)
 
 **Integrating**
 
