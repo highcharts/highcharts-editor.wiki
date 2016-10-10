@@ -143,3 +143,9 @@ To add export plugins, call `highed.plugins.export.install(<name>, <definition>)
            //Do stuff, then call fn(). First argument is an error message or false
         }
     });
+
+Similarly to import plugins, plugins must be explicitly enabled when creating the editor:
+
+    highed.Exporter(.., {plugins: ['NAME']})
+    OR
+    highed.Editor(...,{exporter: {plugins: ['NAME']}});
