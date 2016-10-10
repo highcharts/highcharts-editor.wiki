@@ -24,7 +24,3 @@
   * [UI Library](UI Library)
   * [High-Level Parts](High-Level-Parts)
   * [Core](Core)
-
-**Help**
-
-  * [Bug Submission Guideline](Bug-Submission-Guideline)
