@@ -19,7 +19,7 @@ The available features for the editor are:
 
 By default, they're all enabled.
 
-# Import Features
+## Import Features
 
 The available tabs on the import screen can also be disabled as needed:
 
@@ -37,7 +37,7 @@ Available options for the importer are:
 
 By default, all options are enabled.
 
-# Exporter Features
+## Exporter Features
 
 The available tabs on the export screen can also be disabled as needed:
 
