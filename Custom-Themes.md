@@ -1,1 +1,1 @@
-Basic theming can be done by copying `less/theme.default.less` and changing the color values within. Compile the forked version with less with the `less/` path set as the include path.
+Basic theming can be done by copying `less/theme.default.less` and changing the color values within. Compile the forked version with less with the `less/` path set as the include path, and include the resulting css file into your project.
