@@ -7,3 +7,5 @@ Note that if you add e.g. google fonts, you should push the name of the font as 
 Fonts with fallbacks may also be added:
     
     highed.meta.fonts.push('Verdana, Arial, sans-serif');
+
+Please note that if adding external fonts, you must make sure the font is also included when utilizing the output.
