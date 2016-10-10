@@ -12,7 +12,7 @@
   * [Plugins](Plugins)
   * [Disabling Editor Features](Disable-Features)
   * [Adding Fonts](Adding-Fonts)
-  * [Custom themes](Custom-Themes)
+  * [Custom Themes](Custom-Themes)
 
 **Integrating**
 
