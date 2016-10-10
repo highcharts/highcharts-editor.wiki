@@ -15,5 +15,5 @@ The available features for the editor are:
   * `welcome` - the welcome screen
   * `templates` - the template picker
 
-
+By default, they're all enabled.
 
