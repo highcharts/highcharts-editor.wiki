@@ -1,1 +1,1 @@
-Todo.
+Basic theming can be done by copying `less/theme.default.less` and changing the values. Compile the forked version with less with the `less/` path set as the include path.
