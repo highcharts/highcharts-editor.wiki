@@ -9,6 +9,7 @@
   * [Enable Advanced Customization](Enable-Advanced-Customization)
   * [Choosing Which Options to Include](Choosing-Options)
   * [Adding Custom Templates](Custom-Templates)
+  * [Plugins](Plugins)
 
 **Integrating**
 
@@ -20,7 +21,6 @@
 **API Reference**
   * [UI Library](UI Library)
   * [High-Level Parts](High-Level-Parts)
-  * [Plugins](Plugins)
   * [Core](Core)
 
 **Help**
