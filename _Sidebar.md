@@ -11,6 +11,7 @@
   * [Adding Custom Templates](Custom-Templates)
   * [Plugins](Plugins)
   * [Disabling Editor Features](Disable-Features)
+  * [Adding Fonts](Adding-Fonts)
 
 **Integrating**
 
