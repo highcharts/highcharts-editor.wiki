@@ -24,6 +24,8 @@ The definition is an object as such:
         }
     }
 
+## Adding Custom Template Types
+
 Custom chart types can also be added, which will appear in the category list in the template selector UI.
 This can be done by calling `highed.addTemplateType(typ, title)`, where `type` is a string containing the type id, and title is the title as it should appear in the category list. After adding a template type, a custom template can be added to it by calling `highed.installTemplate` with the new type name as the first argument.
 
