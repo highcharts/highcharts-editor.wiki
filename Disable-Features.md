@@ -8,6 +8,11 @@ Editor features can be turned off by passing various options into the `highed.Ed
         features: 'import export customize'
     });
 
+    
+    highed.ModalEditor(document.body, {
+        features: 'import export customize'
+    }, ...);
+
 The above example will effectively disable the welcome screen and the template selector.
 
 The available features for the editor are:
@@ -29,6 +34,13 @@ The available tabs on the import screen can also be disabled as needed:
         }
     });
 
+    
+    highed.ModalEditor(document.body, {
+        importer: {
+            options: 'plugins'
+        }
+    }, ...);
+
 Available options for the importer are:
   * `csv`: csv import support
   * `json`: basic json import support
@@ -46,6 +58,13 @@ The available tabs on the export screen can also be disabled as needed:
             options: 'plugins csv'
         }
     });
+
+    
+    highed.ModalEditor(document.body, {
+        exporter: {
+            options: 'plugins csv'
+        }
+    }, ...);
 
 Available options for the exporter are:
   * `svg`: svg export support
