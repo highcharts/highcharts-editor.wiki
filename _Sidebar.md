@@ -8,6 +8,7 @@
 **Advanced**
   * [Enable Advanced Customization](Enable-Advanced-Customization)
   * [Choosing Which Options to Include](Choosing-Options)
+  * [Adding Custom Templates](Custom-Templates)
 
 **Integrating**
 
