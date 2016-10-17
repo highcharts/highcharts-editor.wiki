@@ -1,5 +1,58 @@
+## highed.DefaultContextMenu(chartPreview) - constructor
+**Create an instance of the default context menu**
+
+This is shared accross the simple and full editor.
+
+### Arguments
+  * `chartPreview - highed.ChartPreview`: the chart preview for the menu
+
+### Definition
+
+`./src/ui/highed.defctx.js:31`:  
+`highed.DefaultContextMenu = function (chartPreview) {`
+
+## highed.ChartTemplateSelector(parent) - constructor
+**UI for selecting a chart template from the ones defined in meta/highed.meta.charts.js**
+### Examples
+
+    
+    var picker = highed.ChartTemplateSelector(document.body);
+	
+	picker.on("Select", function(template) {
+	    console.log("Selected new template:", template);
+	});
+
+### Arguments
+  * `parent - domnode`: the parent to attach the selector to
+
+### Methods
+  * `on(event, callback)`: Listen for event - returns `function`: Can be called to unbind the listener
+    * `event`: `string`, The event to listen for
+    * `callback`: `function`, Function to call when the event is emitted
+
+### Emitted Events
+  * `Select`: when selecting a template
+    * `{object} (object)` - the template definition
+  * `Hover`: when hovering a template
+    * `{object} (object)` - the template definition
+
+### Definition
+
+`./src/ui/highed.chart.template.selector.js:45`:  
+`highed.ChartTemplateSelector = function (parent) {`
+
 ## highed.ChartCustomizer(parent, attributes) - constructor
 **UI For customizing a chart**
+
+Interface/wrapper to Highcharts
+
+### Examples
+
+    
+    var chart = highed.ChartCustomizer(document.body);
+	
+	console.log(chart.export.html());
+
 ### Arguments
   * `parent - domnode`: the node to attach the editor to
   * `attributes - object`: the attributes
@@ -7,16 +60,21 @@
     * `availableSettings (string|array)` - whitelist of exposed settings
 
 ### Methods
+  * `on(event, callback)`: Listen for event - returns `function`: Can be called to unbind the listener
+    * `event`: `string`, The event to listen for
+    * `callback`: `function`, Function to call when the event is emitted
   * `resize(w, h)`: Force a resize of the editor
-    * `w`: `false`, Argument #1
-    * `h`: `false`, Argument #2
+    * `w`: `number`, the new width
+    * `h`: `number`, the new height
   * `init(foptions, coptions)`: Init the customizer
     * `foptions`: `object`, the customized options
     * `coptions`: `object`, the full chart options
+  * `highlightField(id)`: Highlight a field in the customizer
+    * `id`: `string`, is the id of the field to highlight
   * `focus(thing, x, y)`: Focus a category
     * `thing`: `anything`, the category to focus
-    * `x`: `false`, Argument #2
-    * `y`: `false`, Argument #3
+    * `x`: `number`, the x coordinate where the focus was triggered
+    * `y`: `number`, the y coordinate where the focus was triggered
 
 ### Emitted Events
   * `PropertyChange`: when a property changes
@@ -26,42 +84,47 @@
 
 ### Definition
 
-`src/ui/highed.chart.customizer.js:37`:  
+`./src/ui/highed.chart.customizer.js:49`:  
 `highed.ChartCustomizer = function (parent, attributes) {`
 
-## highed.ChartTemplateSelector(parent) - constructor
-**UI for selecting a chart template from the ones defined in meta/highed.meta.charts.js**
+## highed.WizardBar(parent, bodyParent, attributes) - constructor
+**This is a component that implements a toolbar with wizard steps**
+
+Proxies the interface of the WizardStepper object.
+
 ### Arguments
-  * `parent - domnode`: the parent to attach the selector to
+  * `parent - domnode`: the dom node to attach the UI to
+  * `bodyParent - domnode`: the dom node to attach the stepper body to
+  * `attributes - object`: options for the object
+
+### Methods
+  * `on(event, callback)`: Listen for event - returns `function`: Can be called to unbind the listener
+    * `event`: `string`, The event to listen for
+    * `callback`: `function`, Function to call when the event is emitted
 
 ### Emitted Events
-  * `Select`: when selecting a template
-    * `{object} (object)` - the template definition
+  * `Step`: when stepping back or forth
+  * `AddStep`: when adding a step to the stepper
+
+### Members
+  * `container - domnode`: The container which the bar is attached to
 
 ### Definition
 
-`src/ui/highed.chart.template.selector.js:34`:  
-`highed.ChartTemplateSelector = function (parent) {`
-
-## highed.ChartPreview(parent, attributes) - constructor
-**Basic chart preview**
-
-This is just a facade to Highcharts.Chart mostly.
-It implements a sliding drawer type widget,
-where the initial state can be as part of the main DOM,
-and where the expanded state covers most of the screen (90%)
-
-### Arguments
-  * `parent - false`: Argument #1
-  * `attributes - false`: Argument #2
-
-### Definition
-
-`src/ui/highed.chartpreview.js:33`:  
-`highed.ChartPreview = function (parent, attributes) {`
+`./src/ui/highed.wizbar.js:35`:  
+`highed.WizardBar = function (parent, bodyParent, attributes) {`
 
 ## highed.DataImporter(parent, attributes) - constructor
 **Data importer widget**
+### Examples
+
+    
+    var dimp = highed.DataImporter(document.body);
+	
+	dimp.on("ImportCSV", function(data) {
+	    console.log("Importing csv:", data.csv);
+	});
+
 ### Arguments
   * `parent - domnode`: the node to attach the widget to
   * `attributes - object`: the settings
@@ -69,9 +132,12 @@ and where the expanded state covers most of the screen (90%)
     * `plugins (string)` - the plugins to activate (must have been installed first)
 
 ### Methods
+  * `on(event, callback)`: Listen for event - returns `function`: Can be called to unbind the listener
+    * `event`: `string`, The event to listen for
+    * `callback`: `function`, Function to call when the event is emitted
   * `resize(w, h)`: Force a resize of the widget
-    * `w`: `false`, Argument #1
-    * `h`: `false`, Argument #2
+    * `w`: `number`, the new width
+    * `h`: `number`, the new height
 
 ### Emitted Events
   * `ImportChartSettings`: when importing chart settings
@@ -80,11 +146,18 @@ and where the expanded state covers most of the screen (90%)
 
 ### Definition
 
-`src/ui/highed.dataimporter.js:77`:  
+`./src/ui/highed.dataimporter.js:87`:  
 `highed.DataImporter = function (parent, attributes) {`
 
 ## highed.Exporter(parent, attributes) - constructor
 **Export widget**
+### Examples
+
+    
+    var exporter = highed.Exporter(document.body), preview = highed.ChartPreview(document.body);
+	
+	exporter.init(preview.export.json(), preview.export.html(), preview.export.svg(), preview);
+
 ### Arguments
   * `parent - domnode`: the node to attach the widget to
   * `attributes - object`: the options
@@ -98,87 +171,31 @@ and where the expanded state covers most of the screen (90%)
     * `chartSVG`: `string`, chart svg
     * `chartPreview`: `object`, instance of highed.ChartPreview
   * `resize(w, h)`: Force a resize of the UI
-    * `w`: `false`, Argument #1
-    * `h`: `false`, Argument #2
+    * `w`: `number`, the new width
+    * `h`: `number`, the new height
 
 ### Definition
 
-`src/ui/highed.exporter.js:97`:  
+`./src/ui/highed.exporter.js:71`:  
 `highed.Exporter = function (parent, attributes) {`
 
-## highed.WizardBar(parent, bodyParent, attributes) - constructor
-**This is a component that implements a toolbar with wizard steps**
-### Arguments
-  * `parent - domnode`: the dom node to attach the UI to
-  * `bodyParent - domnode`: the dom node to attach the stepper body to
-  * `attributes - object`: options for the object
+## highed.ChartPreview(parent, attributes) - constructor
+**Basic chart preview**
 
-### Emitted Events
-  * `Step`: when stepping back or forth
-  * `AddStep`: when adding a step to the stepper
+This is just a facade to Highcharts.Chart mostly.
+It implements a sliding drawer type widget,
+where the initial state can be as part of the main DOM,
+and where the expanded state covers most of the screen (90%)
+
+### Arguments
+  * `parent - domnode`: the node to attach the preview to
+  * `attributes - object`: the settings
+    * `defaultChartOptions (object)` - the default chart options
 
 ### Definition
 
-`src/ui/highed.wizbar.js:34`:  
-`highed.WizardBar = function (parent, bodyParent, attributes) {`
-
-## highed.Editor(parent, attributes) - constructor
-**The main chart editor object**
-### Arguments
-  * `parent - false`: Argument #1
-  * `attributes - false`: Argument #2
-
-### Methods
-  * `resize()`: 
-
-### Emitted Events
-  * `ChartChange`: when the chart changes
-    * `{object} (object)` - new chart data
-  * `ChartChangedLately`: when the chart changes, on a throttle so events are not emitted more frequently than every 100ms
-    * `{object} (object)` - new chart data
-
-### Return
-
-`highed.Editor` - A new instance of an editor
-
-### Definition
-
-`src/editors/highed.editor.js:139`:  
-`highed.Editor = function (parent, attributes) {`
-
-## highed.ModalEditor(summoner, attributes, fn) - constructor
-**A modal editor**
-### Arguments
-  * `summoner - domnode`: the node which spawns the editor
-  * `attributes - object`: properties sent to the editor
-  * `fn - function`: function to call when done editing, argument is embeddable HTML
-
-### Methods
-  * `attachToSummoner(nn)`: Attach to a new summoner
-    * `nn`: `domnode`, the new node to attach to
-
-### Definition
-
-`src/editors/highed.modaleditor.js:32`:  
-`highed.ModalEditor = function (summoner, attributes, fn) {`
-
-## highed.SimpleEditor(parent, attributes) - constructor
-**Simple one-pane editor**
-### Arguments
-  * `parent - domnode`: the node to attach to
-  * `attributes - object`: the options for the editor
-    * `importer (object)` - options passed to the importer widget
-        * `options (string|array&lt;string&gt;)` - the options to include
-        * `plugins (string|array&lt;sting&gt;)` - the plugins to enable
-        * `availableSettings (array&lt;string&gt;)` - the settings to include
-
-### Methods
-  * `resize()`: Force a resize of the editor
-
-### Definition
-
-`src/editors/highed.simple.editor.js:36`:  
-`highed.SimpleEditor = function (parent, attributes) {`
+`./src/ui/highed.chartpreview.js:40`:  
+`highed.ChartPreview = function (parent, attributes) {`
 
 ## highed.plugins.import.install(name, defintion) - function
 **Install a data import plugin**
@@ -201,7 +218,7 @@ and where the expanded state covers most of the screen (90%)
 
 ### Definition
 
-`src/ui/highed.dataimporter.js:47`:  
+`./src/ui/highed.dataimporter.js:47`:  
 `install: function (name, defintion) {`
 
 ## highed.plugins.export.install(name, definition) - function
@@ -212,31 +229,13 @@ and where the expanded state covers most of the screen (90%)
 
 ### Definition
 
-`src/ui/highed.exporter.js:34`:  
+`./src/ui/highed.exporter.js:34`:  
 `install: function (name, definition) {`
 
-## highed.plugins.editor.install(name, definition) - function
-**Install an editor plugin**
-
-Note that plugins must be enabled when creating the editor
-for it to be active.
-
-### Arguments
-  * `name - string`: the name of the plugin
-  * `definition - object`: the plugin definition
-    * `meta (object)` - 
-        * `version (string)` - 
-        * `author (string)` - 
-        * `homepage (string)` - 
-        * `dependencies (array&lt;string&gt;)` - URLs of script dependencies
-        * `options (object)` - 
-            * `&lt;option_name&gt; (object)` - 
-                * `type (string)` - the type of the option
-                * `label (string)` - the label
-                * `default (anything)` - the default value
-
+## highed.licenseInfo.show - false
+**Show license information modal**
 ### Definition
 
-`src/editors/highed.editor.js:60`:  
-`function install(name, definition) {`
+`./src/ui/highed.licenseinfo.js:43`:  
+`show: modal.show`
 
