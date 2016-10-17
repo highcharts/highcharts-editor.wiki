@@ -43,9 +43,6 @@ This is shared accross the simple and full editor.
 
 ## highed.ChartCustomizer(parent, attributes) - constructor
 **UI For customizing a chart**
-
-Interface/wrapper to Highcharts
-
 ### Examples
 
     
@@ -84,7 +81,7 @@ Interface/wrapper to Highcharts
 
 ### Definition
 
-`./src/ui/highed.chart.customizer.js:49`:  
+`./src/ui/highed.chart.customizer.js:48`:  
 `highed.ChartCustomizer = function (parent, attributes) {`
 
 ## highed.WizardBar(parent, bodyParent, attributes) - constructor
