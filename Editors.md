@@ -7,15 +7,15 @@
 
 ### Arguments
   * `parent - domnode`: the node to attach the editor to
+  * `attributes - object`: the editor settings
     * `defaultChartOptions (object)` - the initial chart options
     * `on (object)` - event listeners: key is event name, value is a function
     * `plugins (string|array)` - the editor plugins to enable
-    * `features (string)` - the features to enable: &#x60;import&#x60;, &#x60;export&#x60;, &#x60;templates&#x60;, &#x60;customize&#x60;, &#x60;welcome&#x60;. Separate by string.
+    * `features (string)` - the features to enable: `import`, `export`, `templates`, `customize`, `welcome`. Separate by string.
     * `includeSVGInHTMLEmbedding (bool)` - if true (which is default) the exported HTML will contain both an SVG fallback and the JavaScript injection
     * `importer (object)` - options passed to the contained importer object (see highed.DataImporter)
     * `exporter (object)` - options passd to the contained export object (see highed.DataExporter)
-    * `availableSettings (array)` - array containing a whitelist of editable properties. Default is &quot;show all available&quot;
-  * `attributes - object`: the editor settings
+    * `availableSettings (array)` - array containing a whitelist of editable properties. Default is "show all available"
 
 ### Methods
   * `on(event, callback)`: Listen for event - returns `function`: Can be called to unbind the listener
@@ -102,8 +102,8 @@ The contained editor can either be a full editor, or a simple editor.
 ### Arguments
   * `summoner - domnode`: the node which spawns the editor
   * `attributes - object`: properties. Note that this object is also passed to the editor constructor.
-    * `type (string)` - either &#x60;full&#x60; or &#x60;simple&#x60;.
-    * `allowDone (bool)` - if set to true (default is false) a &quot;Close and use&quot; button will appear on the top bar
+    * `type (string)` - either `full` or `simple`.
+    * `allowDone (bool)` - if set to true (default is false) a "Close and use" button will appear on the top bar
   * `fn - function`: function to call when done editing, argument is embeddable HTML
 
 ### Methods
