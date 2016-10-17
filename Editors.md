@@ -58,9 +58,9 @@ An essentials-only editor.
   * `parent - domnode`: the node to attach to
   * `attributes - object`: the options for the editor
     * `importer (object)` - options passed to the importer widget
-        * `options (string|array&lt;string&gt;)` - the options to include
-        * `plugins (string|array&lt;sting&gt;)` - the plugins to enable
-        * `availableSettings (array&lt;string&gt;)` - the settings to include
+        * `options (string|array<string>)` - the options to include
+        * `plugins (string|array<sting>)` - the plugins to enable
+        * `availableSettings (array<string>)` - the settings to include
         * `chart (object)` - default chart settings
 
 ### Methods
@@ -128,9 +128,9 @@ for it to be active.
         * `version (string)` - 
         * `author (string)` - 
         * `homepage (string)` - 
-        * `dependencies (array&lt;string&gt;)` - URLs of script dependencies
+        * `dependencies (array<string>)` - URLs of script dependencies
         * `options (object)` - 
-            * `&lt;option_name&gt; (object)` - 
+            * `<option_name> (object)` - 
                 * `type (string)` - the type of the option
                 * `label (string)` - the label
                 * `default (anything)` - the default value
