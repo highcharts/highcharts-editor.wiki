@@ -128,7 +128,7 @@ Proxies the interface of the WizardStepper object.
 ### Arguments
   * `parent - domnode`: the node to attach the widget to
   * `attributes - object`: the settings
-    * `options (string)` - the options to include: &#x60;csv json plugins samples&#x60;
+    * `options (string)` - the options to include: `csv json plugins samples`
     * `plugins (string)` - the plugins to activate (must have been installed first)
 
 ### Methods
@@ -161,7 +161,7 @@ Proxies the interface of the WizardStepper object.
 ### Arguments
   * `parent - domnode`: the node to attach the widget to
   * `attributes - object`: the options
-    * `options (string)` - things to include: &#x60;csv html json plugins&#x60;
+    * `options (string)` - things to include: `csv html json plugins`
     * `plugins (string|array)` - plugins to activate
 
 ### Methods
@@ -203,10 +203,10 @@ and where the expanded state covers most of the screen (90%)
   * `name - string`: the name of the plugin
   * `defintion - object`: the plugin definition
     * `description (string)` - the plugin description
-    * `treatAs (string)` - what to treat the import as: &#x60;json|csv&#x60;
+    * `treatAs (string)` - what to treat the import as: `json|csv`
     * `fetchAs (string)` - what the expect request return is
     * `defaultURL (string)` - the default URL
-    * `depdendencies (array&lt;string&gt;)` - set of additional javascript/css to include
+    * `depdendencies (array<string>)` - set of additional javascript/css to include
     * `options (object)` - additional user-supplied options
         * `label (string)` - the title of the option
         * `type (string)` - the type of the option
