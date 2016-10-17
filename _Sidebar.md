@@ -25,3 +25,4 @@
   * [UI Library](UI Library)
   * [High-Level Parts](High-Level-Parts)
   * [Core](Core)
+  * [Editors](Editors)
