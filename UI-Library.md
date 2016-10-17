@@ -51,7 +51,7 @@ Used to catch input when showing modals, context menues etc.
     highed.OverlayModal(highed.dom.cr("h1", "", "Hello World!"));
 
 ### Arguments
-  * `contents - object`: the DOM node to wrap.
+  * `contents - domnode`: the DOM node to wrap.
   * `attributes - object`: properties for the modal
     * `width (number)` - the width of the modal
     * `height (number)` - the height of the modal
@@ -135,7 +135,7 @@ Splits a view into two vertical cells
 ### Arguments
   * `parent - domnode`: the parant to attach to
   * `attributes - object`: the settings for the splitter
-    * `topHeight (number)` - the height in percent of the left cell. Alternatively, use &#x27;123px&#x27; to set a capped size.
+    * `topHeight (number)` - the height in percent of the left cell. Alternatively, use '123px' to set a capped size.
     * `noOverflow (bool)` - wether or not overflowing is allowed
 
 ### Methods
@@ -252,7 +252,7 @@ Creates a list with selectable items
   * `addItem(item)`: Add an item to the list - returns `object`: an interface to interact with the item
     * `item`: `object`, the item meta for the item to add
         * `title (string)` - the title as displayed in the list
-        * `id (anything)` - the id of the item: used for &#x60;highed.List.on(&#x27;Select&#x27;)&#x60;
+        * `id (anything)` - the id of the item: used for `highed.List.on('Select')`
         * `click (function)` - function to call when clicking the item
   * `addItems(items)`: Add a set of items to the list
     * `items`: `array<object>`, an array of items to add
