@@ -509,6 +509,38 @@ A snack bar is those info rectangles showing up on the bottom left.
 `./src/core-ui/highed.snackbar.js:74`:  
 `highed.snackBar = function (stitle, saction, fn) {`
 
+## highed.DropDown(parent) - constructor
+**A stylable dropdown**
+### Arguments
+  * `parent - domnode`: the node to attach the dropdown to
+
+### Methods
+  * `on(event, callback)`: Listen for event - returns `function`: Can be called to unbind the listener
+    * `event`: `string`, The event to listen for
+    * `callback`: `function`, Function to call when the event is emitted
+  * `addItem(item)`: Add an item to the dropdown
+    * `item`: `object`, the item to add
+        * `title (string)` - the title of the item
+        * `id (anyting)` - the id of the item
+        * `select (function)` - function to call when the item is selected
+  * `clear()`: Clear the dropdown
+  * `addItems(itemsToAdd)`: Add several items to the dropdown
+    * `itemsToAdd`: `array`, array of items to add
+  * `selectById(id)`: Set the current selection by id
+    * `id`: `anything`, the id to select
+  * `selectByIndex(index)`: Set the current selection by index
+    * `index`: `number`, the index to select in range [0..item.length]
+
+### Emitted Events
+  * `Change`: when the selection changes
+  * `Open`: when the dropdown is opened
+  * `Close`: when the dropdown is closed
+
+### Definition
+
+`./src/core-ui/highed.dropdown.js:43`:  
+`highed.DropDown = function (parent) {`
+
 ## highed.ContextMenu(stuff) - constructor
 **A context menu component**
 
