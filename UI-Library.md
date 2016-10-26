@@ -103,6 +103,11 @@ Splits a view into two horizontal cells
   * `attributes - object`: the settings for the splitter
     * `leftWidth (number)` - the width in percent of the left cell
     * `noOverflow (bool)` - wether or not overflowing is allowed
+    * `leftClasses (string)` - additional css classes to use for the left body
+    * `rightClasses (string)` - additional css classes to use for the right body
+    * `allowResize (boolean)` - set to true to enable user-resizing
+    * `leftMax (number)` - the max width of the left panel
+    * `rightMax (number)` - the max width of the right panel
 
 ### Methods
   * `resize(w, h)`: Force a resize of the splitter
@@ -115,7 +120,7 @@ Splits a view into two horizontal cells
 
 ### Definition
 
-`./src/core-ui/highed.hsplitter.js:44`:  
+`./src/core-ui/highed.hsplitter.js:49`:  
 `highed.HSplitter = function (parent, attributes) {`
 
 ## highed.VSplitter(parent, attributes) - constructor
@@ -152,7 +157,7 @@ Splits a view into two vertical cells
 `./src/core-ui/highed.vsplitter.js:42`:  
 `highed.VSplitter = function (parent, attributes) {`
 
-## highed.TabControl(parent, noOverflow) - constructor
+## highed.TabControl(parent, noOverflow, extraPadding) - constructor
 **Standard tabcontrol compopnent**
 ### Examples
 
@@ -166,6 +171,7 @@ Splits a view into two vertical cells
 ### Arguments
   * `parent - domnode`: the node to attach to
   * `noOverflow - boolean`: set to true to disable scrollbars
+  * `extraPadding - boolean`: set to true to have extra padding in bodies
 
 ### Methods
   * `on(event, callback)`: Listen for event - returns `function`: Can be called to unbind the listener
@@ -182,8 +188,8 @@ Splits a view into two vertical cells
 
 ### Definition
 
-`./src/core-ui/highed.tabcontrol.js:42`:  
-`highed.TabControl = function (parent, noOverflow) {`
+`./src/core-ui/highed.tabcontrol.js:43`:  
+`highed.TabControl = function (parent, noOverflow, extraPadding) {`
 
 ## highed.InspectorField(type, value, properties, fn, nohint, fieldID) - function
 **An editable field**
@@ -225,12 +231,15 @@ Creates a table row with thre columns:
 
 `domnode` - a DOM node containing the field + label wrapped in a tr
 
+### Todo
+  * This needs a proper cleaning now that the requirements are set.
+
 ### Definition
 
 `./src/core-ui/highed.inspector.field.js:66`:  
 `highed.InspectorField = function (type, value, properties, fn, nohint, fieldID) {`
 
-## highed.List(parent) - constructor
+## highed.List(parent, responsive) - constructor
 **A list component**
 
 Creates a list with selectable items
@@ -247,6 +256,7 @@ Creates a list with selectable items
 
 ### Arguments
   * `parent - domnode`: the node to attach the list to
+  * `responsive - boolean`: set to true to get JS-based responsive functionality
 
 ### Methods
   * `addItem(item)`: Add an item to the list - returns `object`: an interface to interact with the item
@@ -269,8 +279,8 @@ Creates a list with selectable items
 
 ### Definition
 
-`./src/core-ui/highed.list.js:44`:  
-`highed.List = function (parent) {`
+`./src/core-ui/highed.list.js:45`:  
+`highed.List = function (parent, responsive) {`
 
 ## highed.pickColor(x, y, current, fn) - function
 **Color picker**
@@ -296,7 +306,7 @@ and is divided into groups of 14 hues per. color.
 
 ### Definition
 
-`./src/core-ui/highed.colorpicker.js:58`:  
+`./src/core-ui/highed.colorpicker.js:66`:  
 `highed.pickColor = function (x, y, current, fn) {`
 
 ## highed.Toolbar(parent, attributes) - constructor
@@ -357,6 +367,10 @@ the returned container to something.
     * `color (string)` - the font color
     * `fontWeight (string)` - the current font weight
     * `fontStyle (string)` - the current font style
+
+### Methods
+  * `set(options)`: Set the current options
+    * `options`: `object`, the options to set
 
 ### Return
 
