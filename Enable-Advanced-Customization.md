@@ -6,6 +6,6 @@ Run `gulp with-advanced` to bake a minified version of the advanced editor. This
 
 Alternatively, you can download the latest pre-built advanced file [here](https://github.com/highcharts/highcharts-editor/releases).
 
-If you enable advanced customizations, it's also recommended you include CodeMirror to get full syntax highlighting and so on in the case of properties that are more "loose" than others (e.g. additional SVG attributes and such). You can set the theme used (default is neo) by calling `highed.option('codeMirrorTheme', '<new theme>');
+If you enable advanced customizations, it's also recommended you include CodeMirror to get full syntax highlighting and so on in the case of properties that are more "loose" than others (e.g. additional SVG attributes and such). You can set the theme used (default is neo) by calling `highed.option('codeMirrorTheme', '<new theme>');`
 
 If CodeMirror isn't included in the page, these settings will default to a standard text area.
