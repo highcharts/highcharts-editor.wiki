@@ -79,9 +79,12 @@ This is shared accross the simple and full editor.
     * `{anything} (anything)` - the new value
     * `{number} (number)` - the change array index
 
+### Todo
+  * there be dragons here.
+
 ### Definition
 
-`./src/ui/highed.chart.customizer.js:48`:  
+`./src/ui/highed.chart.customizer.js:47`:  
 `highed.ChartCustomizer = function (parent, attributes) {`
 
 ## highed.WizardBar(parent, bodyParent, attributes) - constructor
