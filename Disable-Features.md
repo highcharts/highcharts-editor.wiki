@@ -21,6 +21,7 @@ The available features for the editor are:
   * `customize` - the chart customizer
   * `welcome` - the welcome screen
   * `templates` - the template picker
+  * `done` - the done step which displays a "confirm and close" button
 
 By default, they're all enabled.
 
