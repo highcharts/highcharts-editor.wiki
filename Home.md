@@ -1,1 +1,1 @@
-The Highcharts Editor lets anyone build interactive charts. It requires no programming to use.
+Select your topic in the menu to the right.
