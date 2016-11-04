@@ -20,6 +20,7 @@
   * [TinyMCE](TinyMCE)
   * [CKEditor](CKEditor)
   * [Custom Integrations](Custom-Integrations)
+  * [Retrieving Datasets from Databases](Retrieving-Datasets-from-Databases)
 
 **API Reference**
   * [UI Library](UI Library)
