@@ -1,3 +1,5 @@
+Sample plugins can be found [here](https://github.com/highcharts/highcharts-editor/tree/master/plugins).
+
 ## Editor Plugins (for doing stuff with chart data)
 
 The editor supports data handling plugins. Plugins are registered using the `highed.plugins.editor.install` function. They must also be activated, either by calling `highed.plugins.use(<plugin name>, <plugin options>)`, or by supplying the name of the plugin in the editor constructor.
