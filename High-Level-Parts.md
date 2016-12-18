@@ -138,6 +138,8 @@ Proxies the interface of the WizardStepper object.
   * `resize(w, h)`: Force a resize of the widget
     * `w`: `number`, the new width
     * `h`: `number`, the new height
+  * `show()`: Show the importer
+  * `hide()`: Hide the importer
 
 ### Emitted Events
   * `ImportChartSettings`: when importing chart settings
@@ -192,10 +194,69 @@ and where the expanded state covers most of the screen (90%)
   * `attributes - object`: the settings
     * `defaultChartOptions (object)` - the default chart options
 
+### Methods
+  * `resize()`: Resize the preview
+  * `loadTemplate(template)`: Load a template from the meta
+    * `template`: `false`, the template object
+  * `data.csv(data)`: Load CSV data
+    * `data`: `object`, the data to load
+  * `loadProject(projectData)`: Load project
+    * `projectData`: `false`, the data to load
+  * `toProject()`: Export project as JSON
+  * `data.json(data)`: Load JSON data
+    * `data`: `object`, the data to load
+  * `data.settings(settings)`: Load chart settings
+    * `settings`: `object`, the settings to load
+  * `options.set(id, value, index)`: Set an attribute
+    * `id`: `string`, the path of the attribute
+    * `value`: `anything`, the value to set
+    * `index`: `number`, used if the option is an array
+  * `export.json()`: Get embeddable JSON - returns `object`: the chart object
+  * `export.svg()`: Get embeddable SVG - returns `string`: the result from &#x60;Highcharts.Chart.getSVG()&#x60;
+  * `export.js(id)`: Get embeddable JavaScript - returns `string`: a string containing JavaScript to reproduce the chart
+    * `id`: `string`, the ID of the node to attach the chart to
+  * `export.html(placehold)`: Get embeddable HTML - returns `string`: a string of embeddable HTML
+    * `placehold`: `bool`, if true, SVG will also be embedded
+  * `expand()`: 
+  * `collapse()`: Collapse the chart into its drawer
+  * `new()`: Flush all options and start over
+  * `data.export(options)`: Export the chart - calls `Highcharts.Chart.exportChart(..)`
+    * `options`: `false`, 
+  * `changeParent(newParent)`: Attach to a new DOM parent
+    * `newParent`: `DOMNode`, the node to attach to
+  * `getConstructor()`: Returns the constructor currently in use - returns `string`: 
+
 ### Definition
 
 `./src/ui/highed.chartpreview.js:40`:  
 `highed.ChartPreview = function (parent, attributes) {`
+
+## highed.SimpleCustomizer(parent, attributes) - constructor
+**Simple version of the customizer. Whitelisted options**
+### Arguments
+  * `parent - domnode`: the node to append to
+  * `attributes - object`: settings
+    * `availableSettings (array)` - whitelist of options to include
+
+### Methods
+  * `on(event, callback)`: Listen for event - returns `function`: Can be called to unbind the listener
+    * `event`: `string`, The event to listen for
+    * `callback`: `function`, Function to call when the event is emitted
+  * `build(options)`: Build the property setter
+    * `options`: `object`, the current chart options
+  * `focus(thing, x, y)`: Focus a field in the inspector
+    * `thing`: `object`, the thing to focus
+        * `id (anything)` - the id of the field
+    * `x`: `number`, the x position the request came from
+    * `y`: `number`, the y position the request came from
+
+### Emitted Events
+  * `PropertyChange`: when a property is modified
+
+### Definition
+
+`./src/ui/highed.simple.customizer.js:55`:  
+`highed.SimpleCustomizer = function (parent, attributes) {`
 
 ## highed.plugins.import.install(name, defintion) - function
 **Install a data import plugin**
