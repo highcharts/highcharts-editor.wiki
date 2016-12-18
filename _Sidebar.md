@@ -13,6 +13,7 @@
   * [Disabling Editor Features](Disable-Features)
   * [Adding Fonts](Adding-Fonts)
   * [Custom Themes](Custom-Themes)
+  * [Localization](Localization)
 
 **Integrating**
 
