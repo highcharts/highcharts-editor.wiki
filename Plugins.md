@@ -2,7 +2,7 @@ Sample plugins can be found [here](https://github.com/highcharts/highcharts-edit
 
 ## Editor Plugins (for doing stuff with chart data)
 
-The editor supports data handling plugins. Plugins are registered using the `highed.plugins.editor.install` function. They must also be activated, either by calling `highed.plugins.use(<plugin name>, <plugin options>)`, or by supplying the name of the plugin in the editor constructor.
+The editor supports data handling plugins. Plugins are registered using the `highed.plugins.editor.install` function. They must also be activated, either by calling `highed.plugins.editor.use(<plugin name>, <plugin options>)`, or by supplying the name of the plugin in the editor constructor.
 
 **Sample Plugin: JQuery Rest Integration**
     
@@ -65,7 +65,7 @@ These plugins add functionality to the Web Import system.
 
 **Example: Register a Socrata plugin**
     
-    highed.importPlugins.install('Socrata', {
+    highed.plugins.import.install('Socrata', {
             description: 'Socrata is an open data format commonly used for various government sources. <a href="http://www.opendatanetwork.com/" target="_blank">http://www.opendatanetwork.com/</a>',
             treatAs: 'csv',
             fetchAs: 'json',
