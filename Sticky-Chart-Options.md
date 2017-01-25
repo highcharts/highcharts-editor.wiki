@@ -4,4 +4,4 @@ This could be in cases where e.g. the export server URL should point to a privat
 
 This can be achieved by setting the global `stickyChartProperties` option by calling `highed.option('stickyChartProperties', {..});`. Any options passed into the second argument will be merged into the chart options with a precedence.
 
-**Important:** The sticky chart options are not saved when saving/loading projects, as they are part of the core editor configuration.
+**Important:** The sticky chart options are not saved when saving/loading projects, as they are part of the core editor configuration. They are however of course included when exporting charts.
