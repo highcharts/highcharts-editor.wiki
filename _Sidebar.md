@@ -14,6 +14,7 @@
   * [Adding Fonts](Adding-Fonts)
   * [Custom Themes](Custom-Themes)
   * [Localization](Localization)
+  * [Sticky Chart Options](Sticky-Chart-Options)
 
 **Integrating**
 
