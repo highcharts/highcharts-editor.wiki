@@ -12,12 +12,11 @@
   * [Plugins](Plugins)
   * [Disabling Editor Features](Disable-Features)
   * [Adding Fonts](Adding-Fonts)
-  * [Custom Themes](Custom-Themes)
+  * [Custom Templates](Custom-Themes)
   * [Localization](Localization)
   * [Sticky Chart Options](Sticky-Chart-Options)
 
 **Integrating**
-
   * [Wordpress](Wordpress)
   * [TinyMCE](TinyMCE)
   * [CKEditor](CKEditor)
@@ -25,7 +24,4 @@
   * [Retrieving Datasets from Databases](Retrieving-Datasets-from-Databases)
 
 **API Reference**
-  * [UI Library](UI Library)
-  * [High-Level Parts](High-Level-Parts)
-  * [Core](Core)
-  * [Editors](Editors)
+  * [Chart](Chart-API.md)

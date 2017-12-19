@@ -1,50 +1,5 @@
 Sample plugins can be found [here](https://github.com/highcharts/highcharts-editor/tree/master/plugins).
 
-## Editor Plugins (for doing stuff with chart data)
-
-The editor supports data handling plugins. Plugins are registered using the `highed.plugins.editor.install` function. They must also be activated, either by calling `highed.plugins.editor.use(<plugin name>, <plugin options>)`, or by supplying the name of the plugin in the editor constructor.
-
-**Sample Plugin: JQuery Rest Integration**
-    
-    highed.plugins.editor.install('jquery-simple-rest', {
-    
-        //Contains information about the plugin - optional
-        meta: {
-            version: '1.0.0',
-            author: 'Highsoft',
-            homepage: 'https://github.com/highcharts/highcharts-editor/plugins/jquery-simple-rest.js'
-        },
-        
-        //Add additional external dependencies here
-        dependencies: [
-            'https://code.jquery.com/jquery-3.1.0.min.js'
-        ],
-    
-        //This is the prototype options which the plugin accepts
-        options: {
-            'url': {
-                required: true,
-                type: 'string'
-            }
-        },
-    
-        //Called when the chart changes
-        chartchange: function (chart, options) {
-            jQuery.ajax({
-                url: options.url,
-                data: chart.json,
-                dataType: 'json',
-                type: 'post',
-                success: function () {
-                    highed.snackBar('CHART SAVED');
-                },
-                error: function (xhr, errString) {
-                    highed.snackBar('unable to save chart: ' + errString);
-                }
-            })
-        }
-    });
-
 ## Data Import Plugins (for importing data)
 
 Data import plugins can be attached using `highed.plugins.import.install(...)`.
