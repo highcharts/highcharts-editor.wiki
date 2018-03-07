@@ -33,7 +33,7 @@ This can be done by calling `highed.templates.addType(typ, title)`, where `type`
 
 Multiple templates can be installed at the same time by using the `highed.installMultipleTemplates` function:
     
-    highed.templates.AddMultiple([
+    highed.templates.addMultiple([
         {type: 'line', template: {title: 'My Line Template', config: {}}},
         ... 
     ]);
