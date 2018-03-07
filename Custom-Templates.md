@@ -20,7 +20,9 @@ The definition is an object as such:
         tooltipText: 'Showed on hover in the info panel',
         config: {
             //Set of highcharts properties
-            'chart--title': 'My template'
+            title: {
+               text: 'My template'
+            }
         }
     }
 
